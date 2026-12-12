@@ -4,7 +4,7 @@ import ResourceCard from './ResourceCard'
 import ResourceFilters from './ResourceFilters'
 import resources from '../data/resources'
 
-function Resources({ toggleBookmark, isBookmarked }){
+function Resources({ toggleBookmark, isBookmarked,onViewResource }){
   // Search and filter states
   const [searchQuery, setSearchQuery] = useState('')
   const [branch, setBranch] = useState('all')
@@ -109,9 +109,10 @@ function Resources({ toggleBookmark, isBookmarked }){
             {filteredResources.map((resource) => (
               <ResourceCard
                 key={resource.id}
-                resource={resource}
-                isSaved={isBookmarked(resource.id)}
-                onToggleBookmark={toggleBookmark}
+  resource={resource}
+  isSaved={isBookmarked(resource.id)}
+  onToggleBookmark={toggleBookmark}
+  onViewResource={onViewResource}
               />
             ))}
           </div>

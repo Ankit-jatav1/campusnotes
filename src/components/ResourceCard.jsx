@@ -1,8 +1,9 @@
 
 function ResourceCard({
-  resource,
+   resource,
   isSaved = false,
   onToggleBookmark,
+  onViewResource,
 }) {
   return (
     <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-lg">
@@ -71,10 +72,26 @@ function ResourceCard({
       {/* Resource Action */}
       <button
         type="button"
-        disabled
-        className="mt-auto w-full cursor-not-allowed rounded-lg bg-slate-100 px-4 py-3 font-medium text-slate-500"
-      >
-        Resource Coming Soon
+  onClick={() => onViewResource(resource)}
+  disabled={!onViewResource}
+  className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 7v14" />
+    <path d="M3 18V5a2 2 0 0 1 2-2h2a5 5 0 0 1 5 5 5 5 0 0 1 5-5h2a2 2 0 0 1 2 2v13h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3H3z" />
+  </svg>
+
+  View Resource
       </button>
 
     </article>

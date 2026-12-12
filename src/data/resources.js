@@ -24,7 +24,7 @@ const resources = [
     subject: "CN",
     branch: "CSE",
     semester: 6,
-    type: "Question Paper",
+    type: "Practice Questions",
     description: "Practice questions covering networking concepts and protocols.",
   },
   {
@@ -51,7 +51,7 @@ const resources = [
     subject: "SE",
     branch: "IT",
     semester: 5,
-    type: "Question Paper",
+    type: "Practice Questions",
     description: "Practice questions on SDLC, software design and testing.",
   },
   {
@@ -69,7 +69,7 @@ const resources = [
     subject: "Mathematics",
     branch: "CSE",
     semester: 1,
-    type: "Question Paper",
+    type: "Practice Questions",
     description: "Practice questions on calculus, matrices and differential equations.",
   },
 ]

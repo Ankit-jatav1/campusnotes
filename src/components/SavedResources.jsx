@@ -2,7 +2,11 @@
 import ResourceCard from './ResourceCard'
 import resources from '../data/resources'
 
-function SavedResources({ bookmarks, toggleBookmark }) {
+function SavedResources({
+   bookmarks,
+  toggleBookmark,
+  onViewResource,
+}) {
 
   // Get only bookmarked resources
   const savedResources = resources.filter((resource) =>
@@ -45,6 +49,7 @@ function SavedResources({ bookmarks, toggleBookmark }) {
                 resource={resource}
                 isSaved={true}
                 onToggleBookmark={toggleBookmark}
+               onViewResource={onViewResource}
               />
             ))}
 

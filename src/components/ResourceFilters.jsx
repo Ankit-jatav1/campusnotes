@@ -80,7 +80,7 @@ function ResourceFilters({
           >
             <option value="all">All Types</option>
             <option value="Notes">Notes</option>
-            <option value="Question Paper">Question Paper</option>
+            <option value="Practice Questions">Practice Questions</option>
           </select>
         </div>
 

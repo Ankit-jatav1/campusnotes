@@ -60,7 +60,7 @@ function Hero() {
 
           <div>
             <p className="text-2xl font-bold text-blue-600">
-              PYQs
+              Practice Questions
             </p>
             <p className="mt-1 text-sm text-slate-500">
               Question Papers
