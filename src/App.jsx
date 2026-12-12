@@ -6,6 +6,7 @@ import Resources from './components/Resources'
 import SavedResources from './components/SavedResources'
 import ResourceViewer from './components/ResourceViewer'
 import useBookmarks from './hooks/useBookmarks'
+import Subjects from './components/Subjects'
 
 function App() {
   const {
@@ -16,6 +17,7 @@ function App() {
 
   // Selected resource state
   const [selectedResource, setSelectedResource] = useState(null)
+  const [selectedSubject, setSelectedSubject] = useState('all')
 
   // Open resource viewer
   function openResource(resource) {
@@ -26,6 +28,17 @@ function App() {
   function closeResource() {
     setSelectedResource(null)
   }
+  // Select a subject
+  function selectSubject(subject) {
+    setSelectedSubject(subject)
+
+    document.getElementById('resource-results')?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth',
+    block: 'start'
+  })
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -34,11 +47,14 @@ function App() {
 
       <main>
         <Hero />
+        <Subjects onSelectSubject={selectSubject} />
 
         <Resources
           toggleBookmark={toggleBookmark}
           isBookmarked={isBookmarked}
           onViewResource={openResource}
+          selectedSubject={selectedSubject}
+          onSubjectChange={setSelectedSubject}
         />
 
         <SavedResources
