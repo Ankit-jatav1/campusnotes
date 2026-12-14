@@ -7,6 +7,7 @@ import SavedResources from './components/SavedResources'
 import ResourceViewer from './components/ResourceViewer'
 import useBookmarks from './hooks/useBookmarks'
 import Subjects from './components/Subjects'
+import Footer from './components/Footer'
 
 function App() {
   const {
@@ -63,6 +64,7 @@ function App() {
           onViewResource={openResource}
         />
       </main>
+      <Footer />
 
       <ResourceViewer
         resource={selectedResource}
