@@ -34,7 +34,7 @@ function SavedResources({
         {/* Saved Resource Count */}
         <p
           aria-live="polite"
-          className="mb-6 text-sm font-medium text-slate-500"
+          className="mb-6 text-sm font-medium text-slate-600"
         >
           {savedResources.length} saved resources
         </p>
