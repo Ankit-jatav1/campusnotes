@@ -1,16 +1,52 @@
-# React + Vite
+# CampusNotes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CampusNotes helps students find study materials by subject, preview notes, and save resources for revision. Students can download a copy for offline study or bookmark a resource to revisit it in the same browser.
 
-Currently, two official plugins are available:
+Built by **Ankit Jatav** with React, Vite, and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Try it out
 
-## React Compiler
+1. Choose a subject to narrow the resource list.
+2. Enter a search term and apply filters together.
+3. Open a resource to preview its content or download it.
+4. Bookmark a resource, refresh the page, and open **Saved Notes** to check that the bookmark persists.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+Install Node.js and npm, then open a terminal in the project directory and run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The resource catalog and study content are bundled with the app, so no separate API server is needed.
+
+## Project structure
+
+| Path | Responsibility |
+| --- | --- |
+| `src/App.jsx` | Composes the main application view |
+| `src/components/Resources.jsx` and `ResourceFilters.jsx` | Display and filter the resource list |
+| `src/components/Subjects.jsx` and `SubjectCard.jsx` | Support browsing by subject |
+| `src/components/ResourceViewer.jsx` | Presents resource content and download options |
+| `src/hooks/useBookmarks.js` | Manages bookmark state and persistence |
+| `src/components/SavedResources.jsx` | Displays bookmarked resources |
+| `src/data/resources.js` | Stores resource metadata |
+| `src/data/resourceContent.js` | Stores the study material shown in the viewer |
+
+## Verify a production build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+ESLint checks the source files. Vite writes the production build to `dist/` and serves it locally with the preview command.
+
+A Lighthouse run against the local production preview scored **100/100** in Performance, Accessibility, Best Practices, and SEO. Results can vary by device, network, and hosting environment.
+
+## Current limitations and next steps
+
+Bookmarks are local to the browser. Clearing site data can remove them. The next priorities are automated tests for combined filters and bookmark persistence, followed by a Lighthouse check on the deployed site.
